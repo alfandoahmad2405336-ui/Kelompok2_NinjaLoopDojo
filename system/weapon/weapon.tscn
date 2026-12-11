@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://bahejxgq2chrj"]
+
+[ext_resource type="Script" path="res://system/weapon/weapon.gd" id="1_dhxh8"]
+[ext_resource type="Script" path="res://system/damage/damage_area.gd" id="3_0o8xx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8xia"]
+size = Vector2(20, 22)
+
+[node name="Weapon" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("1_dhxh8")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+visible = false
+
+[node name="DamageArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3_0o8xx")
+
+[node name="Shape" type="CollisionShape2D" parent="DamageArea"]
+shape = SubResource("RectangleShape2D_h8xia")

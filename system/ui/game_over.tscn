@@ -1,0 +1,62 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://system/ui/game_over.gd" id="1_over"]
+[ext_resource type="Theme" path="res://theme/theme_1/theme_1.tres" id="2_theme"]
+
+[node name="GameOverScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 21
+visible = false
+script = ExtResource("1_over")
+
+[node name="Root" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 180.0
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.25, 0.02, 0.04, 0.78)
+
+[node name="Title" type="Label" parent="Root"]
+layout_mode = 0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(1, 0.33, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.0, 0.02, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 27
+text = "KAMU KALAH"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Root"]
+layout_mode = 0
+offset_top = 70.0
+offset_right = 320.0
+offset_bottom = 84.0
+text = "Nyawa ninja sudah habis..."
+horizontal_alignment = 1
+
+[node name="Menu" type="VBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 100.0
+offset_right = 208.0
+offset_bottom = 140.0
+theme_override_constants/separation = 6
+
+[node name="RetryButton" type="Button" parent="Root/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Coba Lagi"
+
+[node name="MenuButton" type="Button" parent="Root/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Menu Utama"
